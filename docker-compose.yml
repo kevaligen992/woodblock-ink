@@ -1,0 +1,11 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "18619:18619"
+    environment:
+      WOODBLOCK_DB_PATH: "/tmp/woodblock_atelier.db"
+      PYTHONPATH: "/app/src"
+    restart: unless-stopped
